@@ -12,8 +12,8 @@ export CFLAGS='-O0 -g'
 export CPPFLAGS="-I$PREFIX/include"
 export LDFLAGS="-L$PREFIX/lib -Wl,-rpath,$PREFIX/lib"
 export LIBS='-lrt'
-./configure --prefix=/usr/local/wheezy-php84 --with-pic \
-    --with-config-file-path=/etc/wheezy-php84 --with-config-file-scan-dir=/etc/wheezy-php84/conf.d \
+./configure --prefix=/usr/local/wheezy-php86 --with-pic \
+    --with-config-file-path=/etc/wheezy-php86 --with-config-file-scan-dir=/etc/wheezy-php86/conf.d \
     --with-apxs2="$PREFIX/apache24/bin/apxs" \
     --disable-opcache --with-openssl --with-curl --enable-mbstring --enable-bcmath \
     --enable-calendar --enable-exif --enable-ftp --with-gettext \

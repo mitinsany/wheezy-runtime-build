@@ -115,11 +115,11 @@ libpkg wr-apr 'libc6 (>= 2.13), libuuid1' 'APR' libapr-1.so.0 libapr-1.so.0.7.6 
 libpkg wr-aprutil "libc6 (>= 2.13), libexpat1, wr-apr (= $VERSION)" 'APR-util' libaprutil-1.so.0 libaprutil-1.so.0.6.6 libaprutil-1.so.1; license apr-util LICENSE; finish
 
 PHP_DEPS="libc6 (>= 2.13), libbz2-1.0, wr-zlib (= $VERSION), wr-sqlite (= $VERSION), wr-openssl (= $VERSION), wr-curl (= $VERSION), wr-snmp (= $VERSION), wr-xml (= $VERSION), wr-oniguruma (= $VERSION)"
-newpkg wr-php84 "$PHP_DEPS" 'PHP CLI'
+newpkg wr-php86 "$PHP_DEPS" 'PHP CLI'
 mkdir -p "$DIR/usr/local/bin"
-mkdir -p "$DIR/etc/wheezy-php84/conf.d" "$DIR/usr/local/wheezy-php84/lib"
-cp "$STAGE/bin/php" "$DIR/usr/local/bin/php84-wheezy"
-patch_needed "$DIR/usr/local/bin/php84-wheezy"
+mkdir -p "$DIR/etc/wheezy-php86/conf.d" "$DIR/usr/local/wheezy-php86/lib"
+cp "$STAGE/bin/php" "$DIR/usr/local/bin/php86-wheezy"
+patch_needed "$DIR/usr/local/bin/php86-wheezy"
 license php LICENSE
 finish
 
@@ -134,7 +134,7 @@ done
 license httpd LICENSE
 finish
 
-newpkg wr-apache-php84 "wr-apache24 (= $VERSION), $PHP_DEPS" 'PHP Apache module'
+newpkg wr-apache-php86 "wr-apache24 (= $VERSION), $PHP_DEPS" 'PHP Apache module'
 mkdir -p "$DIR/opt/wheezy-httpd/modules"
 cp "$STAGE/apache24/modules/libphp.so" "$DIR/opt/wheezy-httpd/modules/libphp.so"
 patch_needed "$DIR/opt/wheezy-httpd/modules/libphp.so"

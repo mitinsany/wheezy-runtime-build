@@ -120,14 +120,14 @@ php -r '$db = new PDO("sqlite::memory:"); if ($db->query("select sqlite_version(
 /usr/local/bin/openssl-wheezy list -provider legacy -providers >/dev/null || fail 'OpenSSL legacy provider did not load'
 printf abc | /usr/local/bin/openssl-wheezy dgst -sha256 | grep -q 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' || fail 'OpenSSL SHA-256 result is incorrect'
 
-php84=/usr/local/bin/php84-wheezy
-[ -x "$php84" ] || fail 'PHP 8.4 executable missing'
-file "$php84" | grep -q 'ELF 32-bit.*Intel 80386' || fail 'PHP executable is not i386'
-"$php84" --ini | grep -F '/etc/wheezy-php84' >/dev/null || fail 'PHP configuration path points outside the runtime installation'
-"$php84" -n -r 'if (strpos(ini_get("extension_dir"), "/stage") !== false) exit(1);' || fail 'PHP extension path points into the build stage'
+php86=/usr/local/bin/php86-wheezy
+[ -x "$php86" ] || fail 'PHP 8.6 executable missing'
+file "$php86" | grep -q 'ELF 32-bit.*Intel 80386' || fail 'PHP executable is not i386'
+"$php86" --ini | grep -F '/etc/wheezy-php86' >/dev/null || fail 'PHP configuration path points outside the runtime installation'
+"$php86" -n -r 'if (strpos(ini_get("extension_dir"), "/stage") !== false) exit(1);' || fail 'PHP extension path points into the build stage'
 export MIBDIRS=/usr/share/wheezy-runtime/snmp/mibs MIBS=IF-MIB
-"$php84" -r '
-if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 4) { exit(1); }
+"$php86" -r '
+if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 6) { exit(1); }
 if (!extension_loaded("pdo_sqlite") || !extension_loaded("sqlite3") || !extension_loaded("zlib")) { exit(2); }
 $db = new PDO("sqlite::memory:");
 $db->exec("CREATE TABLE smoke (value TEXT); INSERT INTO smoke VALUES (\x27runtime\x27)");
@@ -136,7 +136,7 @@ $data = str_repeat("runtime SQLite zlib ", 100);
 $compressed = gzencode($data);
 if ($compressed === false || gzdecode($compressed) !== $data) { exit(4); }
 echo "PHP ", PHP_VERSION, "; SQLite ", SQLite3::version()["versionString"], "; zlib ", ZLIB_VERSION, "\n";
-' || fail 'PHP 8.4, SQLite, or zlib check failed'
+' || fail 'PHP 8.6, SQLite, or zlib check failed'
 
 mkdir -p /tmp/www
 cat > /tmp/httpd.conf <<'HTTPD'
@@ -161,7 +161,7 @@ HTTPD
 printf '%s\n' '<?php echo PHP_VERSION;' > /tmp/www/index.php
 /opt/wheezy-httpd/bin/httpd -d /opt/wheezy-httpd -f /tmp/httpd.conf -t || fail 'Apache configuration failed'
 /opt/wheezy-httpd/bin/httpd -d /opt/wheezy-httpd -f /tmp/httpd.conf -k start || fail 'Apache did not start'
-"$php84" -r 'if (file_get_contents("http://127.0.0.1:18888/index.php") !== PHP_VERSION) exit(1);' || fail 'Apache did not execute PHP'
+"$php86" -r 'if (file_get_contents("http://127.0.0.1:18888/index.php") !== PHP_VERSION) exit(1);' || fail 'Apache did not execute PHP'
 /opt/wheezy-httpd/bin/httpd -d /opt/wheezy-httpd -f /tmp/httpd.conf -k stop || fail 'Apache did not stop'
 dpkg -r wr-apt-https || fail 'optional HTTPS method removal failed'
 sha256sum -c /tmp/old-apt-https.sha256 || fail 'system HTTPS method changed after removal'

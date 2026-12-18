@@ -12,7 +12,7 @@ pin() {
     git add "upstream/$name"
 }
 
-pin php https://github.com/php/php-src.git php-8.4.27
+pin php https://github.com/php/php-src.git php-8.6.1
 pin zlib https://github.com/madler/zlib.git v1.4
 pin openssl https://github.com/openssl/openssl.git openssl-3.5.9
 pin sqlite https://github.com/sqlite/sqlite.git version-3.54.1
