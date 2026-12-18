@@ -4,6 +4,7 @@ set -eu
 src="$WORK/php"
 cp -R "$SRC/upstream/php" "$src"
 cd "$src"
+patch -p1 < "$SRC/patches/php-gcc-generic.patch"
 ./buildconf --force
 export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
 export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"

@@ -1,0 +1,11 @@
+--- a/Zend/zend_portability.h
++++ b/Zend/zend_portability.h
+@@ -407,7 +407,7 @@
+ 
+ # define ZEND_CONTAINER_OF(ptr, Type, member) zend_container_of<Type, decltype(Type::member)>(ptr, offsetof(Type, member))
+ }
+-#elif defined(ZEND_TYPEOF)
++#elif defined(ZEND_TYPEOF) && (!ZEND_GCC_VERSION || ZEND_GCC_VERSION >= 4009)
+ # define ZEND_CONTAINER_OF(ptr, Type, member) \
+ 	_Generic( \
+ 		(ptr), \

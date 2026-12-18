@@ -69,6 +69,9 @@ The PHP source is pinned to 8.6.1. Packages are named `wr-php86` (CLI) and
 uses `/etc/wheezy-php86`. They do not replace the system PHP executable or
 automatically switch the web server. Test application compatibility separately
 before switching an existing application from PHP 5.x to PHP 8.6.
+The build applies `patches/php-gcc-generic.patch` to select PHP's existing
+container-of fallback on GCC versions older than 4.9, which lack C11 `_Generic`.
+OPcache is included; only its JIT compiler is disabled for this legacy toolchain.
 
 Upgrading runtime components does not make the underlying OS supported or
 secure. PHP 8.6 compatibility with existing applications is a separate concern.

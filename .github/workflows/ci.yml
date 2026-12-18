@@ -37,6 +37,7 @@ jobs:
         run: |
           sh tests/build-contract.sh
           sh tests/php86-contract.sh
+          sh tests/php-portability.sh
           sh tests/pages-contract.sh
           sh tests/test-packages-script.sh
           sh tests/check-sources.sh
