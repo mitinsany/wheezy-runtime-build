@@ -59,5 +59,16 @@ To exercise this bootstrap in a disposable Wheezy container, run
 uses the checked-in public key and APT's signature checks, installs the HTTPS
 method and its dependencies, and updates the index over HTTPS. It does not
 configure the host system. It requires Docker, GPG, curl and network access.
+Each full publication replaces the APT snapshot with only the latest tested
+package set, including all version-locked dependencies. Older builds are not
+retained in the published index or download directory. Pages-only updates keep
+that current snapshot without rebuilding it.
+
+The PHP source is pinned to 8.6.1. Packages are named `wr-php86` (CLI) and
+`wr-apache-php86` (Apache module); the CLI is installed as `php86-wheezy` and
+uses `/etc/wheezy-php86`. They do not replace the system PHP executable or
+automatically switch the web server. Test application compatibility separately
+before switching an existing application from PHP 5.x to PHP 8.6.
+
 Upgrading runtime components does not make the underlying OS supported or
-secure. PHP 8.4 compatibility with existing applications is a separate concern.
+secure. PHP 8.6 compatibility with existing applications is a separate concern.
